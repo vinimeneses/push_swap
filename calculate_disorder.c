@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   calculate_disorder.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vicelli <vicelli@student.42firenze.it>     +#+  +:+       +#+        */
+/*   By: vimenese <vimenese@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:57:22 by vicelli           #+#    #+#             */
-/*   Updated: 2026/12/22 12:57:25 by vicelli          ###   ########.fr       */
+/*   Updated: 2026/12/23 16:11:09 by vimenese         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 float	ft_calculte_disorder(char *arr)
 {

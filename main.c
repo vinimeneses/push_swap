@@ -9,44 +9,43 @@ int	main(int argc, char **argv)
 {
 	int	*stack_a;
 	int	*stack_b;
-	int	argv_p;
+	int	buffer_size;
 	if (argc == 1)// Remember to treat errors correctly after
 	{
 		write(1, "Error", 5);
 		return (0);
 	}
-	argv_p = 1;
-	while(argv_p < 3 && argv_p < argc)
+	buffer_size = 1;
+	while(buffer_size < 3 && buffer_size < argc)
 	{
-		if (ft_strncmp(argv[argv_p], "--simple", 9) == 0)
+		if (ft_strncmp(argv[buffer_size], "--simple", 9) == 0)
 		{
 			printf("force_simple\n");
-			argv_p++;
+			buffer_size++;
 		}
-		else if (ft_strncmp(argv[argv_p], "--medium", 9) == 0)
+		else if (ft_strncmp(argv[buffer_size], "--medium", 9) == 0)
 		{
 			printf("force_medium\n");
-			argv_p++;
+			buffer_size++;
 		}
-		else if (ft_strncmp(argv[argv_p], "--complex", 10) == 0)
+		else if (ft_strncmp(argv[buffer_size], "--complex", 10) == 0)
 		{
 			printf("force_complex\n");
-			argv_p++;
+			buffer_size++;
 		}
-		else if (ft_strncmp(argv[argv_p], "--adaptive", 11) == 0)
+		else if (ft_strncmp(argv[buffer_size], "--adaptive", 11) == 0)
 		{
 			printf("force_adaptive\n");
-			argv_p++;
+			buffer_size++;
 		}
-		else if (ft_strncmp(argv[argv_p], "--bench", 8) == 0)
+		else if (ft_strncmp(argv[buffer_size], "--bench", 8) == 0)
 		{
 			printf("force_bench\n");
-			argv_p++;
+			buffer_size++;
 		}
 		else
 			break ;
 	}
-	stack_a = treat_arg(argc, argv, argv_p);
-	stack_b = create_array(argc - argv_p);
+	stack_a = treat_arg(argc, argv, buffer_size);
+	stack_b = create_array(argc - buffer_size);
 }
-

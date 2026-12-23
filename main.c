@@ -10,13 +10,47 @@ int	main(int argc, char **argv)
 	int	*stack_a;
 	int	*stack_b;
 	int	buffer_size;
-	if (argc == 1)// Remember to treat errors correctly after
+
+	if (argc == 1)
 	{
 		write(1, "Error", 5);
 		return (0);
 	}
 	buffer_size = 1;
-	while(buffer_size < 3 && buffer_size < argc)
+	while (buffer_size < 3 && buffer_size < argc)
+	{
+		if (ft_strncmp(argv[buffer_size], "--simple", 9) == 0)
+			printf("force_simple\n");
+		else if (ft_strncmp(argv[buffer_size], "--medium", 9) == 0)
+			printf("force_medium\n");
+		else if (ft_strncmp(argv[buffer_size], "--complex", 10) == 0)
+			printf("force_complex\n");
+		else if (ft_strncmp(argv[buffer_size], "--adaptive", 11) == 0)
+			printf("force_adaptive\n");
+		else if (ft_strncmp(argv[buffer_size], "--bench", 8) == 0)
+			printf("force_bench\n");
+		else
+			break ;
+		buffer_size++;
+	}
+	stack_a = treat_arg(argc, argv, buffer_size);
+	stack_b = create_array(argc - buffer_size);
+}
+
+int	main(int argc, char **argv)
+{
+	t_stack	stack_a;
+	t_stack	stack_b;
+	int		buffer_size;
+	int		numbers_count;
+
+	if (argc == 1)
+	{
+		write(1, "Error", 5);
+		return (0);
+	}
+	buffer_size = 1;
+	while (buffer_size < 3 && buffer_size < argc)
 	{
 		if (ft_strncmp(argv[buffer_size], "--simple", 9) == 0)
 		{
@@ -46,38 +80,21 @@ int	main(int argc, char **argv)
 		else
 			break ;
 	}
-	stack_a = treat_arg(argc, argv, buffer_size);
-	stack_b = create_array(argc - buffer_size);
+	numbers_count = argc - buffer_size;
+	stack_a.capacity = numbers_count;
+	stack_a.size = numbers_count;
+	stack_a.head = 0;
+	stack_a.tail = 0;
+	stack_a.arr = NULL;
+	stack_b.capacity = numbers_count;
+	stack_b.size = 0;
+	stack_b.head = 0;
+	stack_b.tail = 0;
+	stack_b.arr = malloc(sizeof(int) * numbers_count);
+	if (!stack_b.arr)
+		return (1);
+	if (treat_arg(&stack_a, argc, argv, buffer_size) != 0)
+		return (free(stack_b.arr), 1);
+	return (free(stack_a.arr), free(stack_b.arr), 0);
 }
 
-void	rotate(char *arr)
-{
-	char	*tmp;
-	size_t	i;
-
-	i = 1;
-	tmp = arr;
-	while (arr[i] != '\0')
-	{
-		arr[(i - 1)] = arr[i];
-		i++;
-	}
-	arr[i - 1] = *tmp;
-}
-
-void	reverse_r(char *arr)
-{
-	char	*tmp;
-	size_t	i;
-	size_t	len;
-
-	len = ft_strlen(arr);
-	if (i < 1)
-		return ;
-	tmp = &arr[(len - 1)];
-	i = 1;
-	while(i < len - 1)
-	{
-		arr[i]
-	}
-}

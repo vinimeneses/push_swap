@@ -1,13 +1,34 @@
-# ifndef PUSH_SWAP_H
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: vimenese <vimenese@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 23:02:56 by vimenese          #+#    #+#             */
+/*   Updated: 2026/12/23 23:03:14 by vimenese         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include "libft/libft.h"
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
+# include "libft/libft.h"
+# include <stdio.h>
+# include <stdlib.h>
+# include <unistd.h>
 
-int *treat_arg(int args, char **argv, int argv_p);
+typedef struct s_stack
+{
+	int	*arr;
+	int	tail;
+	int	head;
+	int	capacity;
+	int	size;
+}	t_stack;
+
+int	*treat_arg(int args, char **argv, int buffer_size);
 int	*create_array(int number_of_arr);
 int	ft_atoi(const char *str);
 
-# endif
+#endif

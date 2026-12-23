@@ -6,7 +6,7 @@
 /*   By: vimenese <vimenese@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 17:49:40 by vimenese          #+#    #+#             */
-/*   Updated: 2026/12/21 22:30:00 by vimenese         ###   ########.fr       */
+/*   Updated: 2026/12/23 23:33:20 by vimenese         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,34 +14,57 @@
 #include <stdio.h>
 #include "push_swap.h"
 
-int	*create_array(int number_of_arr)
+int	*create_array(int len)
 {
 	int	*arr;
 
-	arr = malloc(number_of_arr * sizeof(int));
+	arr = malloc(len * sizeof(int));
 	if (!arr)
-	{
-		free (arr);
 		return (NULL);
-	}
 	return (arr);
 }
 
-int	*treat_arg(int args, char **argv, int argv_p)
+int	*parse_arguments(int args, char **argv, int buffer_size)
 {
 	int	i;
 	int	*ptr;
 	int	arg_nums;
 
 	i = 0;
-	arg_nums = args - argv_p;
+	arg_nums = args - buffer_size;
 	ptr = create_array(arg_nums);
 	while (i < arg_nums)
 	{
-		ptr[i] = ft_atoi(argv[argv_p]);
+		ptr[i] = ft_atoi(argv[buffer_size]);
 		printf("%d\n", ptr[i]);
 		i++;
-		argv_p++;
+		buffer_size++;
 	}
 	return (ptr);
+}
+
+t_stack	create_stack_a(int argc, char **argv, int buffer_size)
+{
+	t_stack stack;
+	int	*arr;
+
+	arr = parse_arguments(argc, argv, buffer_size);
+	stack.arr = arr;
+	stack.capacity = buffer_size;
+	stack.head = 0;
+	stack.size = buffer_size;
+	stack.tail = 0;
+	return (stack);
+}
+
+t_stack	create_stack_b(int buffer_size)
+{
+	t_stack stack;
+
+	stack.arr = create_array(buffer_size);
+	stack.capacity = 0;
+	stack.head = 0;
+	stack.size = buffer_size;
+	stack.tail = 0;
+	return (stack);
 }

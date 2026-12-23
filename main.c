@@ -49,3 +49,35 @@ int	main(int argc, char **argv)
 	stack_a = treat_arg(argc, argv, buffer_size);
 	stack_b = create_array(argc - buffer_size);
 }
+
+void	rotate(char *arr)
+{
+	char	*tmp;
+	size_t	i;
+
+	i = 1;
+	tmp = arr;
+	while (arr[i] != '\0')
+	{
+		arr[(i - 1)] = arr[i];
+		i++;
+	}
+	arr[i - 1] = *tmp;
+}
+
+void	reverse_r(char *arr)
+{
+	char	*tmp;
+	size_t	i;
+	size_t	len;
+
+	len = ft_strlen(arr);
+	if (i < 1)
+		return ;
+	tmp = &arr[(len - 1)];
+	i = 1;
+	while(i < len - 1)
+	{
+		arr[i]
+	}
+}

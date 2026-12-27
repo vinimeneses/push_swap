@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-float	ft_calculte_disorder(t_stack *stack)
+float	ft_calculate_disorder(t_stack *stack)
 {
 	int	mistake;
 	int	pairs;

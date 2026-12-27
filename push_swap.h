@@ -31,5 +31,10 @@ int	*create_array(int number_of_arr);
 int	*parse_arguments(int args, char **argv, int buffer_size);
 t_stack	create_stack_a(int argc, char **argv, int buffer_size);
 t_stack	create_stack_b(int buffer_size);
+void	sa(t_stack *stack);
+void	sb(t_stack *stack);
+void	ss(t_stack *stack_a, t_stack *stack_b);
+void	pa(t_stack *stack_a, t_stack *stack_b);
+void	pb(t_stack *stack_a, t_stack *stack_b);
 
 #endif

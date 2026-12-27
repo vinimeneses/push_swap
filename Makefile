@@ -1,7 +1,8 @@
 NAME := push_swap
 SRCS := calculate_disorder.c \
 		main.c \
-		receive_argument.c
+		receive_argument.c \
+		moviments_1.c
 HEADERS := push_swap.h libft/libft.h
 CC := cc
 CFLAGS := -Wall -Wextra -Werror

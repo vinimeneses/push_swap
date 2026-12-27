@@ -1,6 +1,22 @@
 #include <unistd.h>
 #include "push_swap.h"
 
+void	print_stack(t_stack *stack, char *name)
+{
+	int	i;
+	int	index;
+
+	i = 0;
+	printf("%s: ", name);
+	while (i < stack->size)
+	{
+		index = (stack->head + i) % stack->capacity;
+		printf("%d ", stack->arr[index]);
+		i++;
+	}
+	printf("\n");
+}
+
 int	main(int argc, char **argv)
 {
 	t_stack	stack_a;
@@ -37,18 +53,6 @@ int	main(int argc, char **argv)
 		free(stack_b.arr);
 		write(1, "Error\n", 6);
 		return (1);
-	}
-	int i = 0;
-	while (i < stack_a.size)
-	{
-		printf("%d\n", stack_a.arr[i]);
-		i++;
-	}
-	i = 0;
-	while (i < stack_b.size)
-	{
-		printf("%d\n", stack_a.arr[i]);
-		i++;
 	}
 	free(stack_a.arr);
 	free(stack_b.arr);

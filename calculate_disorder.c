@@ -3,31 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   calculate_disorder.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vimenese <vimenese@student.42.fr>          +#+  +:+       +#+        */
+/*   By: vittorio <vittorio@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:57:22 by vicelli           #+#    #+#             */
-/*   Updated: 2026/12/23 16:11:09 by vimenese         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:20:03 by vittorio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	ft_calculte_disorder(char *arr)
+float	ft_calculte_disorder(t_stack *stack)
 {
-	float	mistake;
-	size_t	pairs;
-	size_t	i;
-	size_t	n;
+	int	mistake;
+	int	pairs;
+	int	i;
+	int	n;
 
 	i = 0;
 	pairs = 0;
 	mistake = 0;
-	while (arr[i] != '\0')
+	while (i < stack->size)
 	{
 		n = 0;
 		while (n < i)
 		{
-			if (arr[n] > arr[i])
+			if (stack->arr[n] > stack->arr[i])
 				mistake++;
 			n++;
 			pairs++;
@@ -36,4 +36,3 @@ float	ft_calculte_disorder(char *arr)
 	}
 	return (mistake / pairs);
 }
-

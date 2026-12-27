@@ -22,6 +22,7 @@ int	main(int argc, char **argv)
 	t_stack	stack_a;
 	t_stack	stack_b;
 	int		buffer_size;
+	float	disorder;
 
 	if (argc == 1)
 	{
@@ -54,6 +55,8 @@ int	main(int argc, char **argv)
 		write(1, "Error\n", 6);
 		return (1);
 	}
+	disorder = ft_calculate_disorder(&stack_a);
+	printf("disorder: %f\n", disorder);
 	free(stack_a.arr);
 	free(stack_b.arr);
 	return (0);

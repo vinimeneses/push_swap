@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: vimenese <vimenese@student.42.fr>          +#+  +:+       +#+        */
+/*   By: vittorio <vittorio@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 23:02:56 by vimenese          #+#    #+#             */
-/*   Updated: 2026/12/23 23:03:14 by vimenese         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:21:02 by vittorio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ typedef struct s_stack
 
 int	*create_array(int number_of_arr);
 int	*parse_arguments(int args, char **argv, int buffer_size);
+float	ft_calculate_disorder(t_stack *stack);
 t_stack	create_stack_a(int argc, char **argv, int buffer_size);
 t_stack	create_stack_b(int buffer_size);
 void	sa(t_stack *stack);

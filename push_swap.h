@@ -27,8 +27,9 @@ typedef struct s_stack
 	int	size;
 }	t_stack;
 
-int	*treat_arg(int args, char **argv, int buffer_size);
 int	*create_array(int number_of_arr);
-int	ft_atoi(const char *str);
+int	*parse_arguments(int args, char **argv, int buffer_size);
+t_stack	create_stack_a(int argc, char **argv, int buffer_size);
+t_stack	create_stack_b(int buffer_size);
 
 #endif

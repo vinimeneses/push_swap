@@ -33,10 +33,11 @@ int	*parse_arguments(int args, char **argv, int buffer_size)
 	i = 0;
 	arg_nums = args - buffer_size;
 	ptr = create_array(arg_nums);
+	if (!ptr)
+		return (NULL);
 	while (i < arg_nums)
 	{
 		ptr[i] = ft_atoi(argv[buffer_size]);
-		printf("%d\n", ptr[i]);
 		i++;
 		buffer_size++;
 	}
@@ -45,26 +46,28 @@ int	*parse_arguments(int args, char **argv, int buffer_size)
 
 t_stack	create_stack_a(int argc, char **argv, int buffer_size)
 {
-	t_stack stack;
-	int	*arr;
+	t_stack	stack;
+	int		count;
 
-	arr = parse_arguments(argc, argv, buffer_size);
-	stack.arr = arr;
-	stack.capacity = buffer_size;
+	count = argc - buffer_size;
+	stack.arr = parse_arguments(argc, argv, buffer_size);
+	stack.capacity = count;
 	stack.head = 0;
-	stack.size = buffer_size;
-	stack.tail = 0;
+	stack.size = count;
+	stack.tail = count;
 	return (stack);
 }
 
-t_stack	create_stack_b(int buffer_size)
+t_stack create_stack_b(int count)
 {
-	t_stack stack;
+	t_stack	stack;
 
-	stack.arr = create_array(buffer_size);
-	stack.capacity = 0;
+	stack.arr = NULL;
+	if (count > 0)
+		stack.arr = create_array(count);
+	stack.capacity = count;
 	stack.head = 0;
-	stack.size = buffer_size;
+	stack.size = 0;
 	stack.tail = 0;
 	return (stack);
 }

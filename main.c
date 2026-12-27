@@ -97,4 +97,3 @@ int	main(int argc, char **argv)
 		return (free(stack_b.arr), 1);
 	return (free(stack_a.arr), free(stack_b.arr), 0);
 }
-

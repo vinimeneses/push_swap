@@ -6,7 +6,7 @@
 /*   By: vittorio <vittorio@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:57:22 by vicelli           #+#    #+#             */
-/*   Updated: 2026/12/27 18:20:03 by vittorio         ###   ########.fr       */
+/*   Updated: 2026/12/27 18:48:38 by vittorio         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,9 @@ float	ft_calculate_disorder(t_stack *stack)
 	i = 0;
 	pairs = 0;
 	mistake = 0;
-	while (i < stack->size)
+	if (stack->size < 2)
+		return (0.0f);
+	while (i < stack->capacity)
 	{
 		n = 0;
 		while (n < i)
@@ -34,5 +36,5 @@ float	ft_calculate_disorder(t_stack *stack)
 		}
 		i++;
 	}
-	return (mistake / pairs);
+	return ((float)mistake / pairs);
 }
